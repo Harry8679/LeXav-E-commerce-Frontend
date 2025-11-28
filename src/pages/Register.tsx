@@ -7,3 +7,4 @@ const schema = z.object({
     password: z.string().min(6)
 });
 
+type RegisterForm = z.infer<typeof schema>;
