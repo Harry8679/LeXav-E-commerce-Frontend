@@ -1,6 +1,6 @@
 import z from "zod";
 
 const schema = z.object({
-    firstName: string,
-    
+    firstName: z.string().min(2)
+
 });
