@@ -24,8 +24,8 @@ export default function Register() {
       console.log("Registered:", res);
       alert("Inscription réussie !");
     } catch (err) {
-        const error = err as AxiosError<{ error: string }>;
-        alert(error.response?.data?.error || "Erreur serveur");
+      const error = err as AxiosError<{ error: string }>;
+      alert(error.response?.data?.error || "Erreur serveur");
     }
   };
 
