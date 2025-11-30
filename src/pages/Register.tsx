@@ -23,9 +23,9 @@ export default function Register() {
       const res = await registerUser(data);
       console.log("Registered:", res);
       alert("Inscription réussie !");
-    } catch (err: any) {
-      alert(err.response?.data?.error || "Erreur serveur");
-    }
+    } catch (err) {
+      const error = err as AxiosError<{ error: string }>;
+      alert(error.response?.data?.error || "Erreur serveur");
   };
 
   return (
