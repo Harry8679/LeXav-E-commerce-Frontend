@@ -22,8 +22,8 @@ export default function Login() {
       console.log("Logged:", res);
       alert("Connexion réussie !");
     } catch (err) {
-      const error = err as AxiosError<{ errror: string }>;
-      alert(err.response?.data?.error || "Erreur serveur");
+      const error = err as AxiosError<{ error: string }>;
+      alert(error.response?.data?.error || "Erreur serveur");
     }
   };
 
