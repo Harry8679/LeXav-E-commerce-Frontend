@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginUser } from "../api/auth";
+import type { AxiosError } from "axios";
 
 const schema = z.object({
   email: z.string().email(),
@@ -20,7 +21,8 @@ export default function Login() {
       const res = await loginUser(data);
       console.log("Logged:", res);
       alert("Connexion réussie !");
-    } catch (err: any) {
+    } catch (err) {
+      const error = err as AxiosError<{ errror: string }>;
       alert(err.response?.data?.error || "Erreur serveur");
     }
   };
