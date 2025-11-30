@@ -1,4 +1,4 @@
-export default function Home() {
+const Home = () => {
   return (
     <div className="min-h-screen bg-linear-to-br from-slate-900 to-blue-700 text-white">
 
@@ -94,3 +94,5 @@ export default function Home() {
     </div>
   );
 }
+
+export default Home;
