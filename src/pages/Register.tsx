@@ -3,26 +3,30 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerUser } from "../api/auth";
 import type { AxiosError } from "axios";
+import { Input } from "../components/ui/Input";
 
 const schema = z.object({
   firstName: z.string().min(2),
   lastName: z.string().min(2),
   email: z.string().email(),
-  password: z.string().min(6)
+  password: z.string().min(6),
 });
 
 type RegisterForm = z.infer<typeof schema>;
 
 export default function Register() {
-  const { register, handleSubmit, formState: { errors } } = useForm<RegisterForm>({
-    resolver: zodResolver(schema)
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<RegisterForm>({
+    resolver: zodResolver(schema),
   });
 
   const onSubmit = async (data: RegisterForm) => {
     try {
-      const res = await registerUser(data);
-      console.log("Registered:", res);
-      alert("Inscription réussie !");
+      await registerUser(data);
+      alert("Compte créé !");
     } catch (err) {
       const error = err as AxiosError<{ error: string }>;
       alert(error.response?.data?.error || "Erreur serveur");
@@ -30,26 +34,57 @@ export default function Register() {
   };
 
   return (
-    <div className="max-w-md mx-auto p-4">
-      <h1 className="text-2xl font-bold mb-4">Inscription</h1>
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+      <div className="bg-white shadow-lg rounded-xl p-8 w-full max-w-md">
+        <h1 className="text-3xl font-bold text-center mb-6">Créer un compte</h1>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <input className="border p-2 w-full" placeholder="Prénom" {...register("firstName")} />
-        <p className="text-red-500">{errors.firstName?.message}</p>
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <Input
+            label="Prénom"
+            placeholder="Votre prénom"
+            error={errors.firstName?.message}
+            {...register("firstName")}
+          />
 
-        <input className="border p-2 w-full" placeholder="Nom" {...register("lastName")} />
-        <p className="text-red-500">{errors.lastName?.message}</p>
+          <Input
+            label="Nom"
+            placeholder="Votre nom"
+            error={errors.lastName?.message}
+            {...register("lastName")}
+          />
 
-        <input className="border p-2 w-full" placeholder="Email" {...register("email")} />
-        <p className="text-red-500">{errors.email?.message}</p>
+          <Input
+            label="Email"
+            placeholder="email@example.com"
+            error={errors.email?.message}
+            {...register("email")}
+          />
 
-        <input type="password" className="border p-2 w-full" placeholder="Mot de passe" {...register("password")} />
-        <p className="text-red-500">{errors.password?.message}</p>
+          <Input
+            label="Mot de passe"
+            type="password"
+            placeholder="••••••••"
+            error={errors.password?.message}
+            {...register("password")}
+          />
 
-        <button className="bg-blue-600 text-white px-4 py-2 rounded">
-          S'inscrire
-        </button>
-      </form>
+          <button
+            className="
+              w-full bg-blue-600 text-white py-2 rounded-lg text-lg font-semibold
+              hover:bg-blue-700 transition mt-4
+            "
+          >
+            S'inscrire
+          </button>
+        </form>
+
+        <p className="text-center text-sm text-gray-600 mt-4">
+          Déjà un compte ?{" "}
+          <a href="/connexion" className="text-blue-600 font-medium hover:underline">
+            Se connecter
+          </a>
+        </p>
+      </div>
     </div>
   );
 }
