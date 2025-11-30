@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerUser } from "../api/auth";
+import type { AxiosError } from "axios";
 
 const schema = z.object({
   firstName: z.string().min(2),
