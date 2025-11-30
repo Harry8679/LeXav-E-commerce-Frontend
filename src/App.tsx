@@ -9,6 +9,7 @@ function App() {
       <Routes>
         <Route path="/inscription" element={<Register />} />
         <Route path="/connexion" element={<Login />} />
+        <Route path="/" element={<Home />} />
       </Routes>
     </Router>
   )

@@ -1,6 +1,6 @@
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 to-blue-700 text-white">
+    <div className="min-h-screen bg-linear-to-br from-slate-900 to-blue-700 text-white">
 
       {/* HEADER */}
       <header className="flex justify-between items-center px-8 py-6 bg-transparent">
