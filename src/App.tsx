@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Register from "./pages/Register";
+import Login from "./pages/Login";
 
 function App() {
 
@@ -7,6 +8,7 @@ function App() {
     <Router>
       <Routes>
         <Route path="/inscription" element={<Register />} />
+        <Route path="/connexion" element={<Login />} />
       </Routes>
     </Router>
   )
